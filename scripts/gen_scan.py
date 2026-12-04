@@ -30,7 +30,7 @@ OUTPUT = [  # (text, color); keep lines <= 64 chars so the mobile version fits
     (" expertise      wireless sd-wan sd-access zero-trust ise", MID),
     (" automation     go python ansible rest-api iac", MID),
     (" ai             llm-agents aiops root-cause-analysis", MID),
-    (" building       macuahuitl zylant-os", MID),
+    (" building       tonatiuh macuahuitl zylant-os", MID),
     (" status         up, line protocol up", TEXT),
     ("!", DIM),
     ("end", DIM),
@@ -59,7 +59,9 @@ def logos():
         ("CISCO", raster(f'<path d="{simple_icon("cisco")}" fill="#fff"/>', "0 0 24 24")),
         ("XOLOTL · ZYLANT-OS", xolotl),
         ("MACUAHUITL", raster(MACUAHUITL.format(c="#fff"), "0 0 64 64")),
-        ("UBUNTU", raster(f'<path d="{simple_icon("ubuntu")}" fill="#fff"/>', "0 0 24 24")),
+        # brightness lifts the dark gold above the dot threshold, otherwise only the outlines survive
+        ("TONATIUH", raster('<g style="filter:brightness(2.2)">' + re.sub(r"^<svg[^>]*>|</svg>\s*$", "", (ROOT / "assets" / "tonatiuh.svg").read_text().strip()) + "</g>", "0 0 512 512")),
+        ("FEDORA", raster(f'<path d="{simple_icon("fedora")}" fill="#fff"/>', "0 0 24 24")),
     ]
 
 
@@ -145,7 +147,7 @@ def window(x, y, w, h, title):
 
 BEAM = (f'<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{GREEN}" stop-opacity="0"/>'
         f'<stop offset="0.85" stop-color="{GREEN}" stop-opacity="0.3"/><stop offset="1" stop-color="{GREEN}" stop-opacity="0.85"/></linearGradient>')
-TITLE = "Profile scan: Cisco, Xolotl, macuahuitl and Ubuntu logos next to a terminal running show running-config"
+TITLE = "Profile scan: Cisco, Xolotl, macuahuitl, Tonatiuh and Fedora logos next to a terminal running show running-config"
 
 
 def desktop():
